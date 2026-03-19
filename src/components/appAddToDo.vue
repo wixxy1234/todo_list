@@ -1,0 +1,56 @@
+<template>
+  <section class="add-todo">
+
+    <form class="add-todo__form" v-if="isFormVisible" @submit.prevent="addToDo">
+      <button class="close-button" type="button" @click="closeForm">
+        <i class="bi bi-x"></i>
+      </button>
+      <div class="text-input text-input--focus">
+        <input class="input" v-model="toDoText" />
+      </div>
+      <button class="button button--filled" >Add task</button>
+    </form>
+
+    <button class="add-todo__show-form-button" v-else @click="showForm">
+      <i class="bi bi-plus-lg"></i>
+    </button>
+  </section>
+</template>
+
+<script lang="ts">
+import type { toDo } from '@/types/toDo';
+import { defineComponent } from 'vue';
+
+interface State {
+  isFormVisible: boolean,
+  toDoText: string,
+}
+
+export default defineComponent({
+  data(): State {
+    return {
+      isFormVisible: false,
+      toDoText: '',
+    }
+  },
+  methods: {
+    showForm(){
+      this.isFormVisible = true
+    },
+    closeForm(){
+      this.isFormVisible = false
+    },
+    addToDo(){
+      this.$emit('addToDo', {
+        id: Date.now(),
+        text: this.toDoText,
+        completed: false
+      });
+      this.toDoText = '';
+    },
+  },
+  emits: {
+    addToDo: (todo: toDo) => todo
+  }
+})
+</script>
